@@ -1,0 +1,124 @@
+{
+  "id": "shadow-cursor",
+  "name": "Shadow Cursor",
+  "headline": "Point at a control and get an answer on the page.",
+  "status": "Completed Phase 1",
+  "statusTone": "complete",
+  "year": "2026",
+  "categories": [
+    "AI & agents",
+    "Product & UI"
+  ],
+  "role": "I was the sole implementation engineer and used AI assistance. Frank Nwankwo was my hackathon teammate and helped shape the product during Fable Build Night in Nairobi.",
+  "summary": "I built a Chrome extension that lets you ask about the control under your pointer. The answer can circle that control and highlight another one for comparison.",
+  "problem": "Asking an AI about an interface usually means switching windows and explaining what is on screen. Shadow Cursor explores interaction in the context of the interface itself.",
+  "contribution": "I built the Chrome interaction, context capture, streamed replies and annotations, and a separate Linux desktop overlay. The public code covers Chrome.",
+  "decision": "Keep the browser extension explicitly summoned, isolate its UI with Shadow DOM, and perform model requests through the service worker. Use short element IDs to translate model annotations into visible highlights.",
+  "verification": "On 7 December 2026 the browser build, typecheck and five renderer checks passed. Chrome could not start for the extension smoke test. The private desktop suite had 139 passes and four socket permission failures.",
+  "limits": "Phase 1 is complete. The last documented browser package had no store submission. No adoption or production reliability data is claimed. Chrome has no ambient mode, voice input or memory across summons. Firefox and Safari are outside Phase 1.",
+  "stack": [
+    "TypeScript",
+    "Chrome Manifest V3",
+    "Claude API",
+    "Playwright",
+    "GTK4"
+  ],
+  "evidence": [
+    {
+      "label": "Chrome source at the reviewed revision",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/tree/bf8a990d61dffebcae571b306c5ba383d8d199c9",
+      "type": "Repository"
+    },
+    {
+      "label": "Summon and dismiss",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/index.ts#L74-L126",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Assign element IDs",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/context.ts#L27-L97",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Crop the visible tab",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/context.ts#L240-L293",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Build the model request",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/background/index.ts#L142-L192",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Parse the reply",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/markup.ts#L13-L38",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Draw and reposition marks",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/annotations.ts#L19-L77",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Extension smoke test",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/test/smoke.mjs",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Permissions",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/public/manifest.json",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Stream the answer",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/background/index.ts#L93-L119",
+      "type": "Pinned source"
+    },
+    {
+      "label": "Development instructions",
+      "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/README.md#development",
+      "type": "Pinned source"
+    }
+  ],
+  "evidenceLevel": "Public Chrome source and scripted interface demo. Private Linux implementation",
+  "visual": "cursor",
+  "flow": [
+    "User summons",
+    "Context capture",
+    "Model stream",
+    "Point-back marks"
+  ],
+  "reviewed": "2026-12-07",
+  "revision": "bf8a990d61dffebcae571b306c5ba383d8d199c9",
+  "demo": {
+    "url": "https://superiorke.github.io/assets/shadow/fixture.html",
+    "mode": "Compiled Chrome interface with local messaging, scripted replies and adapted positioning and touch controls. No installed extension, screenshot capture or live inference in this demo.",
+    "walkthrough": "https://superiorke.github.io/assets/shadow/tour.mp4",
+    "captions": "https://superiorke.github.io/assets/shadow/tour.vtt",
+    "screenshots": [
+      "https://superiorke.github.io/assets/shadow/1.jpg",
+      "https://superiorke.github.io/assets/shadow/3.jpg",
+      "https://superiorke.github.io/assets/shadow/mobile.jpg"
+    ]
+  },
+  "checks": {
+    "browser": {
+      "build": "passed",
+      "typecheck": "passed",
+      "rendererChecksPassed": 5,
+      "checkScript": "https://superiorke.github.io/assets/shadow/check.mjs",
+      "extensionSmoke": "blocked before assertions by socket permissions",
+      "liveInference": "untested"
+    },
+    "desktop": {
+      "source": "private",
+      "passed": 139,
+      "failed": 4,
+      "reason": "Unix socket permission errors",
+      "liveOverlay": "untested"
+    }
+  },
+  "privacy": "Summoning gathers local context. Asking sends page details and the optional crop to the model. Follow-ups reuse that snapshot and include conversation history.",
+  "url": "https://superiorke.github.io/work/shadow-cursor.html",
+  "path": "/work/shadow-cursor.html"
+}

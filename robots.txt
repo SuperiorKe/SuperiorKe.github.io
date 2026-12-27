@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://superiorke.github.io/sitemap.xml

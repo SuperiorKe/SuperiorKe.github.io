@@ -1,0 +1,433 @@
+{
+  "schemaVersion": "1.0",
+  "lastReviewed": "2026-12-07",
+  "person": {
+    "name": "Kenn Macharia",
+    "title": "AI Engineer | Agentic Systems · Backend · Cloud",
+    "location": "Nairobi, Kenya",
+    "affiliation": "Founder, SuperiaTech",
+    "careerFocus": "Professional software and AI engineering roles",
+    "summary": "I build software that connects AI agents, APIs, payments and cloud infrastructure with practical operational workflows.",
+    "email": "kennmacharia0@gmail.com",
+    "profiles": {
+      "github": "https://github.com/SuperiorKe",
+      "linkedin": "https://www.linkedin.com/in/kenn-macharia/"
+    },
+    "credential": {
+      "title": "AWS Certified Cloud Practitioner",
+      "issued": "2025-02-26",
+      "expires": "2028-02-26",
+      "evidence": "Certification recorded in engineering evidence register; certificate available on request."
+    }
+  },
+  "projects": [
+    {
+      "id": "shadow-cursor",
+      "name": "Shadow Cursor",
+      "headline": "Point at a control and get an answer on the page.",
+      "status": "Completed Phase 1",
+      "statusTone": "complete",
+      "year": "2026",
+      "categories": [
+        "AI & agents",
+        "Product & UI"
+      ],
+      "role": "I was the sole implementation engineer and used AI assistance. Frank Nwankwo was my hackathon teammate and helped shape the product during Fable Build Night in Nairobi.",
+      "summary": "I built a Chrome extension that lets you ask about the control under your pointer. The answer can circle that control and highlight another one for comparison.",
+      "problem": "Asking an AI about an interface usually means switching windows and explaining what is on screen. Shadow Cursor explores interaction in the context of the interface itself.",
+      "contribution": "I built the Chrome interaction, context capture, streamed replies and annotations, and a separate Linux desktop overlay. The public code covers Chrome.",
+      "decision": "Keep the browser extension explicitly summoned, isolate its UI with Shadow DOM, and perform model requests through the service worker. Use short element IDs to translate model annotations into visible highlights.",
+      "verification": "On 7 December 2026 the browser build, typecheck and five renderer checks passed. Chrome could not start for the extension smoke test. The private desktop suite had 139 passes and four socket permission failures.",
+      "limits": "Phase 1 is complete. The last documented browser package had no store submission. No adoption or production reliability data is claimed. Chrome has no ambient mode, voice input or memory across summons. Firefox and Safari are outside Phase 1.",
+      "stack": [
+        "TypeScript",
+        "Chrome Manifest V3",
+        "Claude API",
+        "Playwright",
+        "GTK4"
+      ],
+      "evidence": [
+        {
+          "label": "Chrome source at the reviewed revision",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/tree/bf8a990d61dffebcae571b306c5ba383d8d199c9",
+          "type": "Repository"
+        },
+        {
+          "label": "Summon and dismiss",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/index.ts#L74-L126",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Assign element IDs",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/context.ts#L27-L97",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Crop the visible tab",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/context.ts#L240-L293",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Build the model request",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/background/index.ts#L142-L192",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Parse the reply",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/markup.ts#L13-L38",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Draw and reposition marks",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/content/annotations.ts#L19-L77",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Extension smoke test",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/test/smoke.mjs",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Permissions",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/public/manifest.json",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Stream the answer",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/src/background/index.ts#L93-L119",
+          "type": "Pinned source"
+        },
+        {
+          "label": "Development instructions",
+          "url": "https://github.com/SuperiorKe/shadow-cursor/blob/bf8a990d61dffebcae571b306c5ba383d8d199c9/README.md#development",
+          "type": "Pinned source"
+        }
+      ],
+      "evidenceLevel": "Public Chrome source and scripted interface demo. Private Linux implementation",
+      "visual": "cursor",
+      "flow": [
+        "User summons",
+        "Context capture",
+        "Model stream",
+        "Point-back marks"
+      ],
+      "reviewed": "2026-12-07",
+      "revision": "bf8a990d61dffebcae571b306c5ba383d8d199c9",
+      "demo": {
+        "url": "https://superiorke.github.io/assets/shadow/fixture.html",
+        "mode": "Compiled Chrome interface with local messaging, scripted replies and adapted positioning and touch controls. No installed extension, screenshot capture or live inference in this demo.",
+        "walkthrough": "https://superiorke.github.io/assets/shadow/tour.mp4",
+        "captions": "https://superiorke.github.io/assets/shadow/tour.vtt",
+        "screenshots": [
+          "https://superiorke.github.io/assets/shadow/1.jpg",
+          "https://superiorke.github.io/assets/shadow/3.jpg",
+          "https://superiorke.github.io/assets/shadow/mobile.jpg"
+        ]
+      },
+      "checks": {
+        "browser": {
+          "build": "passed",
+          "typecheck": "passed",
+          "rendererChecksPassed": 5,
+          "checkScript": "https://superiorke.github.io/assets/shadow/check.mjs",
+          "extensionSmoke": "blocked before assertions by socket permissions",
+          "liveInference": "untested"
+        },
+        "desktop": {
+          "source": "private",
+          "passed": 139,
+          "failed": 4,
+          "reason": "Unix socket permission errors",
+          "liveOverlay": "untested"
+        }
+      },
+      "privacy": "Summoning gathers local context. Asking sends page details and the optional crop to the model. Follow-ups reuse that snapshot and include conversation history.",
+      "url": "https://superiorke.github.io/work/shadow-cursor.html",
+      "path": "/work/shadow-cursor.html"
+    },
+    {
+      "id": "afrimall",
+      "name": "Afrimall",
+      "headline": "Commerce infrastructure owned by the merchant.",
+      "status": "Past paid client work",
+      "statusTone": "complete",
+      "year": "2025",
+      "categories": [
+        "Backend & cloud",
+        "Product & UI"
+      ],
+      "role": "Built and deployed the full-stack platform for a paying client.",
+      "summary": "A full catalog, cart, checkout, payments and administration platform built with Next.js and Payload CMS.",
+      "problem": "The merchant needed a storefront and a flexible administration system with ownership of their data and deployment pipeline.",
+      "contribution": "Built the storefront and CMS, schema-driven catalog and order flows, Stripe checkout and webhook integration, PostgreSQL production storage, and transactional email.",
+      "decision": "Use one Next.js application for storefront and Payload admin, with shared schemas and database. SQLite simplifies local development; PostgreSQL provides production persistence. Stripe webhooks drive order confirmation.",
+      "verification": "The public repository documents the architecture, setup and build check. Its README identifies the current public link as a sample-data demo.",
+      "limits": "The paid engagement ended. The current demo is not evidence of ongoing client operations or revenue. No verified user count, transaction volume or revenue figure.",
+      "stack": [
+        "Next.js",
+        "Payload CMS",
+        "TypeScript",
+        "PostgreSQL",
+        "Stripe",
+        "Vercel"
+      ],
+      "evidence": [
+        {
+          "label": "Source and architecture",
+          "url": "https://github.com/SuperiorKe/afrimall",
+          "type": "Repository"
+        },
+        {
+          "label": "Sample-data demo (README-listed)",
+          "url": "https://afrimall.app",
+          "type": "Demo"
+        }
+      ],
+      "evidenceLevel": "Public code, documented past deployment",
+      "visual": "commerce",
+      "flow": [
+        "Checkout request",
+        "Stripe Checkout",
+        "Payment webhook",
+        "Order record"
+      ],
+      "url": "https://superiorke.github.io/work/afrimall.html",
+      "path": "/work/afrimall.html"
+    },
+    {
+      "id": "nego",
+      "name": "Nego",
+      "headline": "Supplier negotiation within an explicit purchasing mandate.",
+      "status": "Developed prototype · parked",
+      "statusTone": "prototype",
+      "year": "2026",
+      "categories": [
+        "AI & agents",
+        "Backend & cloud"
+      ],
+      "role": "Architecture, orchestration, integration and security review remediation. Mercy Njuguna built negotiation tools and simulator; Lucy Kamau led the product pivot and rename; Hassan contributed design input.",
+      "summary": "A procurement negotiation agent that uses voice conversations and deterministic purchasing rules before recommending offers for human approval.",
+      "problem": "Procurement negotiations involve supplier conversations, pricing constraints and decisions that carry real commercial consequences.",
+      "contribution": "Worked on the orchestration and backend integration of the agent, owner-facing workflow and separation of telephony, model and policy components. Helped identify and address security issues during development.",
+      "decision": "Keep language negotiation and authority in separate layers. Evaluate offers against deterministic budgets, mandatory terms and attempt limits. Require the buyer to decide before any commitment.",
+      "verification": "The public README documents the negotiation and policy model. Engineering records identify a vendor-boundary architecture check and owner UI end-to-end tests. These checks were not rerun for this portfolio.",
+      "limits": "Originated at the AI Tinkerers Nairobi hackathon and received further engineering work. Parked as of the latest portfolio classification; no production adoption, complete security assurance or ongoing development claimed.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "SQLite",
+        "Twilio",
+        "React",
+        "Playwright"
+      ],
+      "evidence": [
+        {
+          "label": "Public source and negotiation design",
+          "url": "https://github.com/SuperiorKe/transaction-agent",
+          "type": "Repository"
+        }
+      ],
+      "evidenceLevel": "Public code and documented prototype",
+      "visual": "nego",
+      "flow": [
+        "Purchasing mandate",
+        "Voice conversation",
+        "Deterministic policy",
+        "Human approval"
+      ],
+      "url": "https://superiorke.github.io/work/nego.html",
+      "path": "/work/nego.html"
+    },
+    {
+      "id": "order-to-cash",
+      "name": "Order-to-Cash Agent",
+      "headline": "From a customer order to payment follow-up.",
+      "status": "Dry-run prototype",
+      "statusTone": "prototype",
+      "year": "2026",
+      "categories": [
+        "AI & agents",
+        "Backend & cloud"
+      ],
+      "role": "Originator, architect and primary implementer. Francis contributed integration, pair debugging and testing.",
+      "summary": "An event-driven workflow for Jua Kali manufacturers, using telecom channels for customer intake and M-Pesa collection.",
+      "problem": "Small fabrication shops often track orders in notebooks or messages and spend time manually chasing late payments.",
+      "contribution": "Designed the USSD/SMS intake, pricing, invoice and collections workflow, owner dashboard and REST boundary for an owner voice assistant. Added owner pricing when an item cannot be matched to the catalog.",
+      "decision": "Keep a credential-free dry-run path that logs telecom and payment actions. Hold unpriced items for the owner's decision. Keep the voice assistant behind an API rather than connecting it directly to the database.",
+      "verification": "The public README documents a test suite using a disposable embedded PostgreSQL database in dry-run mode and assertions on the message audit table.",
+      "limits": "Built for the Africa's Talking Manufacturing Hackathon and extended afterward. No verified production rollout, real payment collection or measured business impact. The interactive example is a simulation.",
+      "stack": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Africa's Talking",
+        "M-Pesa",
+        "LiveKit"
+      ],
+      "evidence": [
+        {
+          "label": "Source, architecture and test instructions",
+          "url": "https://github.com/SuperiorKe/order-to-cash-agent",
+          "type": "Repository"
+        },
+        {
+          "label": "Dry-run setup",
+          "url": "https://github.com/SuperiorKe/order-to-cash-agent#quickstart",
+          "type": "README"
+        }
+      ],
+      "evidenceLevel": "Public code and documentation",
+      "visual": "order",
+      "flow": [
+        "USSD / SMS order",
+        "Owner prices unmatched item",
+        "Invoice",
+        "Dry-run collection"
+      ],
+      "url": "https://superiorke.github.io/work/order-to-cash.html",
+      "path": "/work/order-to-cash.html"
+    },
+    {
+      "id": "shutter-log",
+      "name": "Shutter Log",
+      "headline": "Field repair records designed for a phone offline.",
+      "status": "Field experiment",
+      "statusTone": "prototype",
+      "year": "2026",
+      "categories": [
+        "Backend & cloud",
+        "Product & UI"
+      ],
+      "role": "Designed and built the repair logging PWA from my own contract maintenance workflow.",
+      "summary": "An offline-first field tool for recording roller-shutter repairs, built around the conditions I encounter at work.",
+      "problem": "At a repair site, connectivity and clean hands cannot be assumed. A practical tool needs to collect records quickly and remain useful on a phone.",
+      "contribution": "Built a progressive web app with local repair records, a service worker, structured event forms, provenance for live and backfilled records, and optional export.",
+      "decision": "Make the device the primary store using IndexedDB. Design the capture path to work entirely offline and keep optional export separate from recording.",
+      "verification": "The private project's README documents the React/Vite application, PWA service worker and Vitest unit-test commands.",
+      "limits": "A field-experiment tool. No verified adoption, performance or business outcome numbers. The repository and repair data are private.",
+      "stack": [
+        "React",
+        "Vite",
+        "IndexedDB",
+        "Service worker",
+        "Vitest"
+      ],
+      "evidence": [],
+      "evidenceLevel": "Private code; details available with permission",
+      "visual": "shutter",
+      "flow": [
+        "Repair event",
+        "Offline form",
+        "Device storage",
+        "Optional export"
+      ],
+      "url": "https://superiorke.github.io/work/shutter-log.html",
+      "path": "/work/shutter-log.html"
+    },
+    {
+      "id": "captionflow",
+      "name": "CaptionFlow",
+      "headline": "A more accessible caption and transcript player.",
+      "status": "Completed team prototype",
+      "statusTone": "complete",
+      "year": "2026",
+      "categories": [
+        "Product & UI",
+        "Backend & cloud"
+      ],
+      "role": "Contributor in a five-person Senses Hub hackathon team.",
+      "summary": "My contributions focused on toolkit preference integration, accessible playback controls and transcript layout.",
+      "problem": "Caption readability and playback pace vary by viewer. The team explored a player that allows deliberate personalisation and easier navigation.",
+      "contribution": "Implemented the toolkit preference adapter with an acting-user guard, durable storage and undo in PR #3. Built in-player controls in PR #9 and refined transcript layout and playback pace in PR #10.",
+      "decision": "Treat acting-user checks and undo as explicit preference boundaries. Keep controls keyboard-accessible and ensure narrow screens retain reachable actions.",
+      "verification": "PRs #3, #9 and #10 were confirmed merged on the dev branch. Their descriptions document unit tests, fixture-based manual checks, and known limitations. These results were reported in the PRs, and were not rerun for this portfolio.",
+      "limits": "Collaborative hackathon prototype. PR #6 (co-designer test script) remained open when reviewed. No production deployment, ongoing maintenance, awards or commercial use claimed.",
+      "stack": [
+        "JavaScript",
+        "Node.js",
+        "Accessibility",
+        "Responsive UI",
+        "Unit tests"
+      ],
+      "evidence": [
+        {
+          "label": "Preference adapter · PR #3",
+          "url": "https://github.com/BrianOdhiambo/CaptionFlow/pull/3",
+          "type": "Merged pull request"
+        },
+        {
+          "label": "Player controls · PR #9",
+          "url": "https://github.com/BrianOdhiambo/CaptionFlow/pull/9",
+          "type": "Merged pull request"
+        },
+        {
+          "label": "Transcript and layout · PR #10",
+          "url": "https://github.com/BrianOdhiambo/CaptionFlow/pull/10",
+          "type": "Merged pull request"
+        },
+        {
+          "label": "Co-designer test script · PR #6",
+          "url": "https://github.com/BrianOdhiambo/CaptionFlow/pull/6",
+          "type": "Open pull request"
+        }
+      ],
+      "evidenceLevel": "Public merged pull requests",
+      "visual": "caption",
+      "flow": [
+        "Viewer",
+        "Preference guard",
+        "Caption controls",
+        "Transcript"
+      ],
+      "url": "https://superiorke.github.io/work/captionflow.html",
+      "path": "/work/captionflow.html"
+    },
+    {
+      "id": "house-walkthrough",
+      "name": "Interactive House Walkthrough",
+      "headline": "One architectural specification, a navigable 3D model.",
+      "status": "Completed project",
+      "statusTone": "complete",
+      "year": "2026",
+      "categories": [
+        "Product & UI"
+      ],
+      "role": "Built the browser-based architectural walkthrough.",
+      "summary": "A data-driven 3D residence with first-person navigation, touch controls and a structure inspection mode.",
+      "problem": "A static house reference does not let someone experience movement through the structure or inspect spatial relationships.",
+      "contribution": "Built a React Three Fiber scene with first-person movement and collision, mobile controls, day/evening lighting and architectural inspection.",
+      "decision": "Derive scene geometry, collision and navigation from one named architectural specification. Document dimensions that could not be determined from the reference.",
+      "verification": "Public README provides build instructions, screenshots, architecture notes and a walkthrough validation route.",
+      "limits": "A visual reconstruction with documented assumptions. It is not a validated construction drawing or a surveying model.",
+      "stack": [
+        "React Three Fiber",
+        "TypeScript",
+        "Vite",
+        "3D navigation"
+      ],
+      "evidence": [
+        {
+          "label": "Source and technical documentation",
+          "url": "https://github.com/SuperiorKe/interactive-house-walkthrough",
+          "type": "Repository"
+        },
+        {
+          "label": "Walkthrough demo (README-listed)",
+          "url": "https://interactive-house-inky.vercel.app",
+          "type": "Demo"
+        }
+      ],
+      "evidenceLevel": "Public code and screenshots",
+      "visual": "house",
+      "flow": [
+        "House specification",
+        "Scene geometry",
+        "Collision",
+        "Navigation"
+      ],
+      "url": "https://superiorke.github.io/work/house-walkthrough.html",
+      "path": "/work/house-walkthrough.html"
+    }
+  ]
+}

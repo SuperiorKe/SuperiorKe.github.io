@@ -1,0 +1,26 @@
+# Kenn Macharia | Engineering
+
+> AI Engineer | Agentic Systems · Backend · Cloud. Nairobi, Kenya. Founder, SuperiaTech.
+
+Portfolio evidence reviewed 2026-12-07. Status and attribution are part of the claims. No inferred user counts or adoption metrics.
+
+## Structured portfolio
+- [Shadow Cursor evidence](https://superiorke.github.io/shadow-cursor.json) includes separate Chrome and desktop checks and demo limitations.
+- [Portfolio JSON](https://superiorke.github.io/portfolio.json): Complete project records, role, limits, technologies and evidence URLs.
+- [Evidence guide](https://superiorke.github.io/agent.html): Field semantics and human/agent access.
+
+## Projects
+- [Shadow Cursor](https://superiorke.github.io/work/shadow-cursor.html): Completed Phase 1. Public Chrome source and scripted interface demo. Private Linux implementation.
+- [Afrimall](https://superiorke.github.io/work/afrimall.html): Past paid client work. Public code, documented past deployment.
+- [Nego](https://superiorke.github.io/work/nego.html): Developed prototype · parked. Public code and documented prototype.
+- [Order-to-Cash Agent](https://superiorke.github.io/work/order-to-cash.html): Dry-run prototype. Public code and documentation.
+- [Shutter Log](https://superiorke.github.io/work/shutter-log.html): Field experiment. Private code; details available with permission.
+- [CaptionFlow](https://superiorke.github.io/work/captionflow.html): Completed team prototype. Public merged pull requests.
+- [Interactive House Walkthrough](https://superiorke.github.io/work/house-walkthrough.html): Completed project. Public code and screenshots.
+
+## Contact
+- [Email Kenn](mailto:kennmacharia0@gmail.com?subject=Portfolio%20enquiry) kennmacharia0@gmail.com
+
+## Profiles
+- [GitHub](https://github.com/SuperiorKe)
+- [LinkedIn](https://www.linkedin.com/in/kenn-macharia/)
